@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finagent-bench"
+version = "0.1.0"
+description = "inspect_ai evaluation harness for finance tasks: exact-answer rate math and FinanceBench QA"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Oscar Caudreliez" }]
+requires-python = ">=3.10"
+dependencies = [
+    "inspect-ai>=0.3",
+    "datasets>=2.16",
+]
+keywords = ["llm", "evaluation", "finance", "benchmark", "inspect-ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/0scarito/finagent-bench"
+Issues = "https://github.com/0scarito/finagent-bench/issues"
+
+[project.entry-points.inspect_ai]
+finagent_bench = "finagent_bench._registry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finagent_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = [
+    "network: tests that require internet access (HuggingFace downloads); excluded by default",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "NPY", "UP"]
